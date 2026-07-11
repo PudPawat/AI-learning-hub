@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 1,
   summary:
-    "Fit a straight line through data by minimizing the squared distance between the line and each point.",
+    "Draw the best straight line through your data so you can predict a number (like price or score) from an input.",
 };

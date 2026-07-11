@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 3,
   summary:
-    "Classify a new point by looking at its k closest neighbors and taking a majority vote.",
+    "Guess a new point’s label by checking its k closest neighbors and taking a majority vote — like asking nearby friends.",
 };

@@ -16,11 +16,19 @@ export interface QuizQuestion {
   correctIndex: number;
 }
 
+export interface KeyTerm {
+  term: string;
+  /** Plain-language definition for beginners. */
+  meaning: string;
+}
+
 export interface TopicMechanism {
   /** Ordered steps explaining the underlying algorithm, beyond what the animation shows. */
   howItWorks: string[];
   /** Practical traits, tips, and gotchas practitioners should know. */
   characteristics: string[];
+  /** Glossary of jargon used on this topic, explained simply. */
+  keyTerms: KeyTerm[];
 }
 
 export interface TopicModule {

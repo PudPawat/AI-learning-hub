@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 6,
   summary:
-    "Add weak learners one at a time, each one correcting the errors (residuals) left by the ones before it.",
+    "Add simple models one by one, each fixing the mistakes left by the previous ones.",
 };

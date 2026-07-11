@@ -4,7 +4,7 @@ export const meta: TopicMeta = {
   slug: "transformers",
   title: "Transformers",
   category: "deep-learning-nlp",
-  order: 8,
+  order: 17,
   summary:
-    "Stack self-attention and feed-forward blocks (with residual connections) to process a whole sequence in parallel.",
+    "Stack attention + small neural nets so the whole sentence can be processed in parallel — the backbone of modern LLMs.",
 };

@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 4,
   summary:
-    "Recursively split the feature space along one axis at a time to carve out regions that are mostly one class.",
+    "Ask a series of yes/no questions about features until you reach a final guess — like a flowchart.",
 };

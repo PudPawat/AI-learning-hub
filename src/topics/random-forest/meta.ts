@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 5,
   summary:
-    "Train many decision trees on random subsets of data and features, then combine their votes for a more robust prediction.",
+    "Grow many slightly different decision trees and let them vote together — a crowd is smarter than one tree.",
 };

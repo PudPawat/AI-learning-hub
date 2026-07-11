@@ -4,7 +4,7 @@ export const meta: TopicMeta = {
   slug: "word-embeddings",
   title: "Word Embeddings (Word2Vec, GloVe)",
   category: "deep-learning-nlp",
-  order: 9,
+  order: 18,
   summary:
-    "Represent words as vectors so that meaning becomes geometry — similar words cluster, and relationships become directions.",
+    "Turn words into numbers so similar meanings sit close together — and relationships become directions in space.",
 };
