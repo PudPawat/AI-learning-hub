@@ -25,6 +25,31 @@ export function TopicShell({ module }: { module: TopicModule }) {
             {meta.title}
           </h1>
           <p className="mt-1 max-w-xl text-sm text-white/60">{meta.summary}</p>
+          {[
+            "logistic-regression",
+            "knn",
+            "decision-trees",
+            "random-forest",
+            "naive-bayes",
+            "svm",
+            "perceptron-mlp",
+          ].includes(meta.slug) && (
+            <Link
+              href={`/playground?model=${meta.slug}`}
+              className="mt-2 inline-block text-sm text-emerald-300/90 hover:text-emerald-200"
+            >
+              Open in Classification Lab →
+            </Link>
+          )}
+          {["linear-regression", "gradient-boosting"].includes(meta.slug) && (
+            <Link
+              href={`/playground/regression?model=${meta.slug}&dataset=land-price`}
+              className="mt-2 inline-block text-sm text-emerald-300/90 hover:text-emerald-200"
+            >
+              Open in Regression Lab →
+            </Link>
+          )}
+
         </div>
         <button
           disabled={!loaded}
@@ -65,17 +90,19 @@ export function TopicShell({ module }: { module: TopicModule }) {
         {tab === "quiz" && quiz && <div>{/* quiz UI: future work */}</div>}
       </div>
 
-      <section className="mt-8 rounded-lg border border-white/10 bg-white/5 p-4">
-        <h2 className="text-sm font-semibold text-white/80">Key terms (beginner guide)</h2>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-          {mechanism.keyTerms.map((item) => (
-            <div key={item.term} className="rounded-md bg-black/20 px-3 py-2.5">
-              <dt className="text-sm font-medium text-emerald-300">{item.term}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-white/65">{item.meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {mechanism.keyTerms && mechanism.keyTerms.length > 0 && (
+        <section className="mt-8 rounded-lg border border-white/10 bg-white/5 p-4">
+          <h2 className="text-sm font-semibold text-white/80">Key terms (beginner guide)</h2>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {mechanism.keyTerms.map((item) => (
+              <div key={item.term} className="rounded-md bg-black/20 px-3 py-2.5">
+                <dt className="text-sm font-medium text-emerald-300">{item.term}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-white/65">{item.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <section className="rounded-lg border border-white/10 bg-white/5 p-4">

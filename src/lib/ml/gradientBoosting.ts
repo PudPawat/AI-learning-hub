@@ -27,7 +27,12 @@ function fitStump(xs: number[], residuals: number[]): Stump {
       best = { threshold, leftValue, rightValue };
     }
   }
-  return best!;
+  // Fallback: constant stump (no useful split found).
+  if (!best) {
+    const avg = residuals.reduce((s, r) => s + r, 0) / (residuals.length || 1);
+    return { threshold: sorted[0] ?? 0, leftValue: avg, rightValue: avg };
+  }
+  return best;
 }
 
 export interface BoostingResult {

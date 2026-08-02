@@ -38,6 +38,7 @@ import { Visual as KMeansVisual } from "./k-means/Visual";
 import { mechanism as kMeansMechanism } from "./k-means/mechanism";
 import { meta as matrixFactorizationMeta } from "./matrix-factorization/meta";
 import { Visual as MatrixFactorizationVisual } from "./matrix-factorization/Visual";
+import { Playground as MatrixFactorizationPlayground } from "./matrix-factorization/Playground";
 import { mechanism as matrixFactorizationMechanism } from "./matrix-factorization/mechanism";
 import { meta as perceptronMlpMeta } from "./perceptron-mlp/meta";
 import { Visual as PerceptronMlpVisual } from "./perceptron-mlp/Visual";
@@ -61,6 +62,10 @@ import { meta as wordEmbeddingsMeta } from "./word-embeddings/meta";
 import { Visual as WordEmbeddingsVisual } from "./word-embeddings/Visual";
 import { Playground as WordEmbeddingsPlayground } from "./word-embeddings/Playground";
 import { mechanism as wordEmbeddingsMechanism } from "./word-embeddings/mechanism";
+import { meta as reinforcementLearningMeta } from "./reinforcement-learning/meta";
+import { Visual as ReinforcementLearningVisual } from "./reinforcement-learning/Visual";
+import { Playground as ReinforcementLearningPlayground } from "./reinforcement-learning/Playground";
+import { mechanism as reinforcementLearningMechanism } from "./reinforcement-learning/mechanism";
 
 /**
  * The single place to register a topic. To add a new topic in the future:
@@ -107,6 +112,7 @@ export const topics: TopicModule[] = [
   {
     meta: matrixFactorizationMeta,
     Visual: MatrixFactorizationVisual,
+    Playground: MatrixFactorizationPlayground,
     mechanism: matrixFactorizationMechanism,
   },
   { meta: perceptronMlpMeta, Visual: PerceptronMlpVisual, mechanism: perceptronMlpMechanism },
@@ -120,6 +126,12 @@ export const topics: TopicModule[] = [
     Visual: WordEmbeddingsVisual,
     Playground: WordEmbeddingsPlayground,
     mechanism: wordEmbeddingsMechanism,
+  },
+  {
+    meta: reinforcementLearningMeta,
+    Visual: ReinforcementLearningVisual,
+    Playground: ReinforcementLearningPlayground,
+    mechanism: reinforcementLearningMechanism,
   },
 ].sort((a, b) => a.meta.order - b.meta.order);
 

@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
 
-export type TopicCategory = "classical-ml" | "deep-learning-nlp";
+export type TopicCategory =
+  | "classical-ml"
+  | "deep-learning-nlp"
+  | "reinforcement-learning";
 
 export interface TopicMeta {
   slug: string;
@@ -28,7 +31,7 @@ export interface TopicMechanism {
   /** Practical traits, tips, and gotchas practitioners should know. */
   characteristics: string[];
   /** Glossary of jargon used on this topic, explained simply. */
-  keyTerms: KeyTerm[];
+  keyTerms?: KeyTerm[];
 }
 
 export interface TopicModule {
@@ -46,4 +49,5 @@ export interface TopicModule {
 export const CATEGORY_LABEL: Record<TopicCategory, string> = {
   "classical-ml": "Classical Machine Learning",
   "deep-learning-nlp": "Deep Learning & NLP",
+  "reinforcement-learning": "Reinforcement Learning",
 };
