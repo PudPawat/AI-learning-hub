@@ -2,16 +2,41 @@ import type { TopicMechanism } from "@/topics/types";
 
 export const mechanism: TopicMechanism = {
   howItWorks: [
-    "For each token, compute three vectors — Query, Key, and Value — via learned linear projections.",
-    "Compare the Query of the current token against the Keys of every token (dot product) to get relevance scores.",
-    "Scale the scores and apply softmax so they turn into attention weights that sum to 1.",
-    "Take a weighted sum of the Values using those attention weights — this becomes the token's new, context-aware representation.",
+    "For each word, create three views of it: a Query (“what am I looking for?”), Keys (“what do I contain?”), and Values (“what info can I share?”).",
+    "Compare this word’s Query to every word’s Key to get relevance scores — who should I listen to?",
+    "Turn those scores into weights that add up to 1 (softmax) — thicker attention = more focus.",
+    "Mix everyone’s Values using those weights. The result is a new representation of the word that includes useful context.",
   ],
   characteristics: [
-    "Lets every token directly access information from every other token, regardless of distance — unlike RNNs, which pass information step by step.",
-    "Computation grows quadratically with sequence length, since every token attends to every other — a key scaling bottleneck.",
-    "'Multi-head' attention runs several attention computations in parallel to capture different kinds of relationships at once.",
-    "Attention weights are often visualized to interpret what the model is 'focusing on' for a given prediction.",
-    "The core building block that the Transformer architecture is built around.",
+    "Any word can look directly at any other word — no waiting for information to hop step by step like in an RNN.",
+    "Cost grows quickly as sentences get longer (every word looks at every word).",
+    "Multi-head attention runs several “focus patterns” in parallel (grammar, meaning, …).",
+    "This is the core idea inside Transformers and modern LLMs.",
+  ],
+  keyTerms: [
+    {
+      term: "Token",
+      meaning: "A chunk of text the model reads — often a word or sub-word piece.",
+    },
+    {
+      term: "Query (Q)",
+      meaning: "“What am I searching for right now?” — used to score other tokens.",
+    },
+    {
+      term: "Key (K)",
+      meaning: "“How should others find me?” — matched against Queries.",
+    },
+    {
+      term: "Value (V)",
+      meaning: "“What content do I contribute if someone attends to me?”",
+    },
+    {
+      term: "Attention weight",
+      meaning: "How much focus one token puts on another (higher = more influence).",
+    },
+    {
+      term: "Softmax",
+      meaning: "Turns raw scores into positive weights that sum to 1 — like percentages of attention.",
+    },
   ],
 };

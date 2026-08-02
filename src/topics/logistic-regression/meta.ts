@@ -6,5 +6,5 @@ export const meta: TopicMeta = {
   category: "classical-ml",
   order: 2,
   summary:
-    "Squash a linear score through a sigmoid to output a class probability, giving a clean decision boundary.",
+    "Turn inputs into a probability between 0 and 1 so you can answer yes/no questions (like spam or not spam).",
 };

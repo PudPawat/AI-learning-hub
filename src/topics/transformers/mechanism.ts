@@ -2,17 +2,42 @@ import type { TopicMechanism } from "@/topics/types";
 
 export const mechanism: TopicMechanism = {
   howItWorks: [
-    "Convert tokens into embeddings and add positional encodings, since attention alone has no built-in sense of order.",
-    "Pass the sequence through stacked blocks, each containing multi-head self-attention followed by a feed-forward network.",
-    "Wrap each of those two sub-layers with a residual connection and layer normalization to keep training stable.",
-    "Stack many such blocks so representations get progressively richer at each layer.",
-    "For generation (decoder-style models), mask future tokens so a prediction can only depend on past context.",
+    "Turn tokens into vectors (embeddings) and add positional info so the model knows word order.",
+    "Pass the whole sequence through stacked blocks. Each block does multi-head self-attention, then a small feed-forward network on each position.",
+    "Add residual (“skip”) connections and normalization so deep stacks stay trainable.",
+    "Stack many blocks so representations get richer layer by layer.",
+    "For text generation, mask future words so the model can only use what’s already been written.",
   ],
   characteristics: [
-    "Processes the whole sequence in parallel — no step-by-step recurrence — which makes training much faster than RNNs.",
-    "Residual connections and layer norm are what make it possible to train very deep stacks without the signal vanishing.",
-    "Needs large amounts of data and compute to train from scratch, but pretrained models transfer extremely well.",
-    "The backbone architecture behind nearly all modern large language models (GPT, BERT, and their descendants).",
-    "Positional encoding is what lets it tell 'dog bites man' apart from 'man bites dog'.",
+    "Looks at the whole sequence in parallel — much faster to train than step-by-step RNNs.",
+    "The architecture behind GPT, BERT, and most modern language models.",
+    "Needs lots of data and compute from scratch, but pretrained models transfer well.",
+    "Positional encoding is why “dog bites man” ≠ “man bites dog.”",
+  ],
+  keyTerms: [
+    {
+      term: "Embedding",
+      meaning: "A list of numbers representing a token so the model can do math with language.",
+    },
+    {
+      term: "Positional encoding",
+      meaning: "Extra signal that tells the model each token’s place in the sentence.",
+    },
+    {
+      term: "Self-attention",
+      meaning: "Attention where tokens in the same sequence look at each other.",
+    },
+    {
+      term: "Feed-forward network",
+      meaning: "A small MLP applied to each position after attention, refining the representation.",
+    },
+    {
+      term: "Residual connection",
+      meaning: "Add the block’s input back to its output — helps information and gradients flow through deep stacks.",
+    },
+    {
+      term: "Layer normalization",
+      meaning: "Rescales activations inside a layer to keep training stable.",
+    },
   ],
 };
